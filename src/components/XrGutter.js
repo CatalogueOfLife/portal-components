@@ -1,11 +1,11 @@
 import React from "react";
 import MergedDataBadge from "./MergedDataBadge";
 
-// Renders the XR (merged-data) badge in the left gutter of a line or table
+// Renders the merged-data badge in the left gutter of a line or table
 // cell. The badge is absolutely positioned just left of the content, so it
 // takes no flow width — the content stays at the same position whether or not
 // the badge is shown. This keeps list/table rows aligned (mirroring how the
-// taxon title places its XR badge) instead of appending the badge after the
+// taxon title places its badge) instead of appending the badge after the
 // name or wedging it mid-line.
 //
 // When `merged` is falsy the children render unchanged (no wrapper). Any extra

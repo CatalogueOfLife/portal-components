@@ -3,6 +3,7 @@ import { Tag, Popover } from "antd";
 import client from "../api/client";
 import config from "../config";
 import { LinkTo } from "../router";
+import { MergedIcon } from "./markers";
 
 const createdByAlgorithm = {
   14: "The data was created by the homotypic grouping algorithm",
@@ -134,17 +135,7 @@ const MergedDataBadge = ({
     </div>
   );
 
-  const tagStyle = {
-    cursor: "pointer",
-    fontFamily: "monospace",
-    fontSize: "8px",
-    fontWeight: 900,
-    padding: "2px",
-    lineHeight: "8px",
-    verticalAlign: "middle",
-    marginRight: "2px",
-    ...style,
-  };
+  const badgeStyle = { marginRight: "2px", ...style };
 
   return !!sourceDatasetKey || !!verbatimSourceKey ? (
     <div style={{ display: "inline" }} id={idRef.current}>
@@ -155,16 +146,28 @@ const MergedDataBadge = ({
         placement={popoverPlacement || "right"}
         onOpenChange={setOpen}
       >
-        <Tag color="purple" style={tagStyle}>
-          XR
-        </Tag>
+        <span
+          className="col-merged-badge"
+          role="button"
+          tabIndex={0}
+          style={{ cursor: "pointer", ...badgeStyle }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              e.stopPropagation();
+              e.currentTarget.click();
+            }
+          }}
+        >
+          <MergedIcon />
+        </span>
       </Popover>
     </div>
   ) : (
     <div style={{ display: "inline" }}>
-      <Tag color="purple" style={{ ...tagStyle, cursor: "default" }}>
-        XR
-      </Tag>
+      <span className="col-merged-badge" style={badgeStyle}>
+        <MergedIcon />
+      </span>
     </div>
   );
 };

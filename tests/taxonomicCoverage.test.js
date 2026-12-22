@@ -136,12 +136,11 @@ const renderCoverage = async (node) => {
 const lines = (node) => Array.from(node.children).map((div) => div.textContent.trim())
 const entry = (node, name) =>
   Array.from(node.querySelectorAll('span')).find((s) => s.children.length === 0 && s.textContent === name)
-const isXrTag = (el) => el.matches('.ant-tag') && el.textContent.trim() === 'XR'
-const xrTags = (node) => Array.from(node.querySelectorAll('.ant-tag')).filter(isXrTag)
-// Whether the element right before a taxon is (or wraps) an XR tag.
+const mergedBadges = (node) => node.querySelectorAll('.col-merged-badge')
+// Whether the element right before a taxon is (or wraps) a merged badge.
 const badged = (el) => {
   const prev = el.previousElementSibling
-  return !!prev && (isXrTag(prev) || Array.from(prev.querySelectorAll('.ant-tag')).some(isXrTag))
+  return !!prev && (prev.matches('.col-merged-badge') || mergedBadges(prev).length > 0)
 }
 
 describe('TaxonomicCoverage', () => {
@@ -160,17 +159,17 @@ describe('TaxonomicCoverage', () => {
     root = null
   })
 
-  it('marks the taxa a merge sector contributes as XR, and only those', async () => {
+  it('marks the taxa a merge sector contributes as merged, and only those', async () => {
     root = await renderCoverage(node)
 
-    expect(xrTags(node)).toHaveLength(1)
+    expect(mergedBadges(node)).toHaveLength(1)
     const plantae = entry(node, 'Plantae')
     expect(plantae).toBeTruthy()
     expect(badged(plantae)).toBe(true)
     expect(badged(entry(node, 'Acanthocephala'))).toBe(false)
   })
 
-  it('represents a union sector by its target, which the union leaves in place, without an XR tag', async () => {
+  it('represents a union sector by its target, which the union leaves in place, without a merged badge', async () => {
     root = await renderCoverage(node)
 
     const chromista = entry(node, 'Chromista')

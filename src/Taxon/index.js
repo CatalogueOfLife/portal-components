@@ -393,7 +393,7 @@ class TaxonPage extends React.Component {
             <Row align="bottom">
               <Col flex="auto">
                 
-                <div style={{marginLeft: info?.usage?.merged  ? "-22px": 0}}>
+                <div style={{marginLeft: info?.usage?.merged  ? "-20px": 0}}>
                 {info?.usage?.merged && 
                   <MergedDataBadge 
                     style={{marginBottom: "10px"}}

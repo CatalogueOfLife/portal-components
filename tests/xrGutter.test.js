@@ -21,7 +21,7 @@ describe('XrGutter', () => {
   let node
   afterEach(() => { unmount(node) })
 
-  it('renders the XR badge absolutely (out of flow) to the left of the content when merged', () => {
+  it('renders the merged badge absolutely (out of flow) to the left of the content when merged', () => {
     node = mountIn(
       <XrGutter merged>
         <span className="content">Felis catus</span>
@@ -29,13 +29,12 @@ describe('XrGutter', () => {
     )
     // Content is rendered.
     expect(node.textContent).toContain('Felis catus')
-    // The XR badge is present and absolutely positioned so it never widens the
+    // The badge is present and absolutely positioned so it never widens the
     // row / pushes the content (the property Option 1 guarantees).
-    const tag = node.querySelector('.ant-tag')
-    expect(tag).toBeTruthy()
-    expect(tag.textContent).toBe('XR')
-    expect(tag.style.position).toBe('absolute')
-    expect(tag.style.right).toBe('100%')
+    const badge = node.querySelector('.col-merged-badge')
+    expect(badge).toBeTruthy()
+    expect(badge.style.position).toBe('absolute')
+    expect(badge.style.right).toBe('100%')
   })
 
   it('renders only the content (no badge) when not merged', () => {
@@ -45,6 +44,6 @@ describe('XrGutter', () => {
       </XrGutter>
     )
     expect(node.textContent).toContain('Felis catus')
-    expect(node.querySelector('.ant-tag')).toBeNull()
+    expect(node.querySelector('.col-merged-badge')).toBeNull()
   })
 })

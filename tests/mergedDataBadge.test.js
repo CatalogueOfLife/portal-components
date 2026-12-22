@@ -50,7 +50,7 @@ const VERBATIM = {
 }
 const SOURCE_DATASET = { key: 2011, alias: 'WoRMS', title: 'World Register of Marine Species' }
 
-describe('MergedDataBadge (XR icon) source resolution', () => {
+describe('MergedDataBadge source resolution', () => {
   let node
   beforeEach(() => {
     vi.stubGlobal('fetch', vi.fn((url) => {
@@ -70,9 +70,9 @@ describe('MergedDataBadge (XR icon) source resolution', () => {
     node = mountIn(
       <MergedDataBadge datasetKey="312578" verbatimSourceKey="293017239" />
     )
-    const tag = node.querySelector('.ant-tag')
-    expect(tag).toBeTruthy()
-    await act(async () => { tag.click() })
+    const badge = node.querySelector('.col-merged-badge')
+    expect(badge).toBeTruthy()
+    await act(async () => { badge.click() })
     // Popover opened (every branch renders the "Source:" label).
     await waitFor(() => document.body.textContent.includes('Source:'))
     // The source dataset title is resolved from the verbatim record's sourceDatasetKey...
@@ -86,5 +86,26 @@ describe('MergedDataBadge (XR icon) source resolution', () => {
         (a.getAttribute('href') || '').includes('marinespecies.org')
     )
     expect(clbLink).toBeTruthy()
+  })
+
+  it('opens with the keyboard', async () => {
+    node = mountIn(
+      <MergedDataBadge datasetKey="312578" verbatimSourceKey="293017239" />
+    )
+    const badge = node.querySelector('.col-merged-badge')
+    expect(badge.getAttribute('role')).toBe('button')
+    expect(badge.tabIndex).toBe(0)
+    await act(async () => {
+      badge.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    })
+    await waitFor(() => document.body.textContent.includes('World Register of Marine Species'))
+  })
+
+  it('is a plain image without a source to show', () => {
+    node = mountIn(<MergedDataBadge />)
+    const badge = node.querySelector('.col-merged-badge')
+    expect(badge.querySelector('svg[role="img"]')).toBeTruthy()
+    expect(badge.getAttribute('role')).toBeNull()
+    expect(badge.getAttribute('tabindex')).toBeNull()
   })
 })

@@ -47,6 +47,10 @@
       "types": "./types/map.d.ts",
       "import": "./es/map.js"
     },
+    "./markers": {
+      "types": "./types/markers.d.ts",
+      "import": "./es/markers.js"
+    },
     "./config": {
       "types": "./types/config.d.ts",
       "import": "./es/config.js"

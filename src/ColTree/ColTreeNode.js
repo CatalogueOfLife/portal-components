@@ -1,8 +1,8 @@
 import React from "react";
-import { Tag } from "antd";
 import { get, isUndefined } from "lodash-es";
 import TaxonSources from "./TaxonSources";
 import MergedDataBadge from "../components/MergedDataBadge";
+import { ProvisionalPill } from "../components/markers";
 import {ColTreeContext} from "./ColTreeContext"
 import { LinkTo } from "../router";
 
@@ -64,9 +64,7 @@ const hasDatasetSectors =
                           </span>
                         ) */}
                         {showInfo && taxon.status === "provisionally accepted" && (
-                          <React.Fragment> • <Tag color="warning" style={{marginRight: 0}}>
-                            prov.
-                          </Tag>
+                          <React.Fragment> • <ProvisionalPill />
                           </React.Fragment>
                         )}
 

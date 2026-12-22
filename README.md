@@ -587,6 +587,16 @@ const count = useGbifCount(GBIF_COL_CHECKLIST, colTaxonId);
 
 The helpers: `fetchShape(area, variant)` and `shapeUrl` for area shapes, `hasEezVariant`, `defaultVariant`, `AreaVariantSwitch`, the establishment means colours (`ESTABLISHMENT_MEANS`, `meansColor`), GeoJSON bounds (`computeBounds`, `computeWrappedBounds`, `flattenFeatures`), the GBIF layer (`gbifTileUrl`, `gbifSearchUrl`, `fetchGbifCount`, `GbifLegendEntry`) and `isWebglSupported`. See `types/map.d.ts`.
 
+### col-browser/markers
+
+The small markers next to names: `MergedIcon` for data merged into a release from an additional source, and `ProvisionalPill` for provisionally accepted names. Both take a `color` to match the links of the host and default to the teal of the COL portal. They don't use antd or the browser, so they also render on the server.
+
+```js
+import { MergedIcon, ProvisionalPill } from "col-browser/markers";
+
+<MergedIcon color="#0958d9" />
+```
+
 ### ColBrowser.SourceDatasetList
 
 [Sortable table of the source datasets contributing to a project](https://www.catalogueoflife.org/data/contributors), grouped by publisher. Each row shows the source dataset's alias, publisher, number of taxa and last import — and the merged-data badge where applicable. Only useful for *compiled* datasets like the Catalogue of Life that pull from many sources; for standalone datasets the table will be empty. Component-specific props:

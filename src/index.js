@@ -13,6 +13,7 @@ export { SourceDatasetList } from './entries/sourceDatasetList';
 export { BibTex } from './entries/bibtex';
 export { TaxonBreakdown } from './entries/taxonBreakdown';
 export { TaxonDistribution } from './entries/taxonDistribution';
+export { MergedIcon, ProvisionalPill } from './entries/markers';
 export { withRouting } from './entries/routing';
 
 // Base-URL overrides (e.g. to point the components at the dev API).

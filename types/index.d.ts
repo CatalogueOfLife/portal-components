@@ -182,6 +182,25 @@ export function configure(
   overrides: Partial<ColBrowserConfig>
 ): ColBrowserConfig;
 
+export interface MergedIconProps {
+  /** Fill of the box. Defaults to the link teal of the COL portal. */
+  color?: string;
+  /** Tooltip and accessible name. */
+  title?: string;
+  style?: React.CSSProperties;
+}
+
+export interface ProvisionalPillProps {
+  /** Fill of the pill. Defaults to the link teal of the COL portal. */
+  color?: string;
+  style?: React.CSSProperties;
+}
+
+/** Marks data merged into a release from an additional source. */
+export const MergedIcon: React.FC<MergedIconProps>;
+/** Marks a provisionally accepted name, in the style of MergedIcon. */
+export const ProvisionalPill: React.FC<ProvisionalPillProps>;
+
 export const Tree: React.FC<TreeProps>;
 export const Search: React.FC<SearchProps>;
 export const Taxon: React.FC<TaxonProps>;

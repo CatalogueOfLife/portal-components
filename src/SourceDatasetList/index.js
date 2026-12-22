@@ -39,11 +39,11 @@ const getColumns = (
       key: "title",
       ellipsis: true,
       // An ellipsis cell clips overflow, which cut off all but the edge of the
-      // XR badge XrGutter places left of the title. Widen the left padding by
-      // the badge (16px) and its margin (4px) so the badge sits inside the cell,
+      // merged badge XrGutter places left of the title. Widen the left padding by
+      // the badge (14px) and its margin (4px) so the badge sits inside the cell,
       // and pad the header alike so "Title" stays aligned with the titles.
-      onCell: () => ({ style: { paddingLeft: 28 } }),
-      onHeaderCell: () => ({ style: { paddingLeft: 28 } }),
+      onCell: () => ({ style: { paddingLeft: 26 } }),
+      onHeaderCell: () => ({ style: { paddingLeft: 26 } }),
       render: (text, record) => {
         return (
           <>
@@ -356,7 +356,7 @@ class SourceDatasetListPage extends React.Component {
 
         <Row>
           <Col span={12} style={{ marginBottom: "8px" }}>
-            Include <MergedDataBadge />{" "}
+            Include merged sources <MergedDataBadge />{" "}
             <Checkbox
               checked={this.state.showMerged}
               onChange={({ target: { checked } }) =>
