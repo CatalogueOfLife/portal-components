@@ -68486,7 +68486,7 @@ html body {
   };
   const client = makeClient(true);
   const publicClient = makeClient(false);
-  const version = "2.10.0";
+  const version = "2.11.0";
   const DEFAULT_BASEMAP_STYLE = `https://cdn.jsdelivr.net/npm/col-browser@${version}/basemap/style.json`;
   const config = {
     dataApi: "https://api.checklistbank.org/",
@@ -69028,6 +69028,65 @@ html body {
     }
   }
   __publicField(TaxonSources, "contextType", TreeCacheContext);
+  const SIZE = 14;
+  const VIEW_BOX = 24;
+  const CORNER = 4.5;
+  const LINK_TEAL = "#1d7ea9";
+  const MergedIcon = ({
+    color = LINK_TEAL,
+    title = "Merged from an additional source",
+    style: style2
+  }) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    "svg",
+    {
+      role: "img",
+      "aria-label": title,
+      width: SIZE,
+      height: SIZE,
+      viewBox: `0 0 ${VIEW_BOX} ${VIEW_BOX}`,
+      style: { verticalAlign: "-2px", ...style2 },
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("title", { children: title }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("rect", { width: VIEW_BOX, height: VIEW_BOX, rx: CORNER, fill: color }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "path",
+          {
+            d: "M1.75 16H22.25M17.25 11l5 5-5 5M2.5 4C7.5 4 9.5 15.5 14.25 16",
+            transform: "translate(12 12) scale(.7) translate(-12 -12.4)",
+            fill: "none",
+            stroke: "#fff",
+            strokeWidth: "3.3",
+            strokeLinecap: "round",
+            strokeLinejoin: "round"
+          }
+        )
+      ]
+    }
+  );
+  const ProvisionalPill = ({ color = LINK_TEAL, style: style2 }) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+    "span",
+    {
+      title: "Provisionally accepted",
+      style: {
+        display: "inline-block",
+        boxSizing: "border-box",
+        height: `${SIZE}px`,
+        padding: "0 3px",
+        borderRadius: `${CORNER / VIEW_BOX * SIZE}px`,
+        backgroundColor: color,
+        color: "#fff",
+        fontSize: "10px",
+        fontWeight: 500,
+        lineHeight: `${SIZE - 1}px`,
+        // hidden overflow aligns the pill by its bottom edge, like the icon
+        overflow: "hidden",
+        verticalAlign: "-2px",
+        whiteSpace: "nowrap",
+        ...style2
+      },
+      children: "prov."
+    }
+  );
   const createdByAlgorithm = {
     14: "The data was created by the homotypic grouping algorithm"
   };
@@ -69107,17 +69166,7 @@ html body {
         verbatimRecord.issues.map((issue, index2) => /* @__PURE__ */ jsxRuntimeExports.jsx(Tag, { style: { margin: "2px" }, children: issue }, index2))
       ] })
     ] });
-    const tagStyle = {
-      cursor: "pointer",
-      fontFamily: "monospace",
-      fontSize: "8px",
-      fontWeight: 900,
-      padding: "2px",
-      lineHeight: "8px",
-      verticalAlign: "middle",
-      marginRight: "2px",
-      ...style2
-    };
+    const badgeStyle = { marginRight: "2px", ...style2 };
     return !!sourceDatasetKey || !!verbatimSourceKey ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { style: { display: "inline" }, id: idRef.current, children: /* @__PURE__ */ jsxRuntimeExports.jsx(
       Popover,
       {
@@ -69126,9 +69175,25 @@ html body {
         trigger: "click",
         placement: popoverPlacement || "right",
         onOpenChange: setOpen,
-        children: /* @__PURE__ */ jsxRuntimeExports.jsx(Tag, { color: "purple", style: tagStyle, children: "XR" })
+        children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "span",
+          {
+            className: "col-merged-badge",
+            role: "button",
+            tabIndex: 0,
+            style: { cursor: "pointer", ...badgeStyle },
+            onKeyDown: (e2) => {
+              if (e2.key === "Enter" || e2.key === " ") {
+                e2.preventDefault();
+                e2.stopPropagation();
+                e2.currentTarget.click();
+              }
+            },
+            children: /* @__PURE__ */ jsxRuntimeExports.jsx(MergedIcon, {})
+          }
+        )
       }
-    ) }) : /* @__PURE__ */ jsxRuntimeExports.jsx("div", { style: { display: "inline" }, children: /* @__PURE__ */ jsxRuntimeExports.jsx(Tag, { color: "purple", style: { ...tagStyle, cursor: "default" }, children: "XR" }) });
+    ) }) : /* @__PURE__ */ jsxRuntimeExports.jsx("div", { style: { display: "inline" }, children: /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "col-merged-badge", style: badgeStyle, children: /* @__PURE__ */ jsxRuntimeExports.jsx(MergedIcon, {}) }) });
   };
   const ColTreeContext = React.createContext();
   class ColTreeNode extends React.Component {
@@ -69158,7 +69223,7 @@ html body {
           ] }),
           showInfo && taxon.status === "provisionally accepted" && /* @__PURE__ */ jsxRuntimeExports.jsxs(React.Fragment, { children: [
             " • ",
-            /* @__PURE__ */ jsxRuntimeExports.jsx(Tag, { color: "warning", style: { marginRight: 0 }, children: "prov." })
+            /* @__PURE__ */ jsxRuntimeExports.jsx(ProvisionalPill, {})
           ] }),
           !isUndefined(taxon.count) && this.rankIsAboveSpecies(taxon == null ? void 0 : taxon.rank) && /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { children: [
             " ",
@@ -90361,7 +90426,7 @@ Please report this to https://github.com/markedjs/marked.`, e2) {
           children: [
             taxonError && /* @__PURE__ */ jsxRuntimeExports.jsx(Alert, { message: /* @__PURE__ */ jsxRuntimeExports.jsx(ErrorMsg, { error: taxonError }), type: "error" }),
             taxon && /* @__PURE__ */ jsxRuntimeExports.jsxs(Row, { align: "bottom", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx(Col, { flex: "auto", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { style: { marginLeft: ((_a2 = info == null ? void 0 : info.usage) == null ? void 0 : _a2.merged) ? "-22px" : 0 }, children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(Col, { flex: "auto", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { style: { marginLeft: ((_a2 = info == null ? void 0 : info.usage) == null ? void 0 : _a2.merged) ? "-20px" : 0 }, children: [
                 ((_b2 = info == null ? void 0 : info.usage) == null ? void 0 : _b2.merged) && /* @__PURE__ */ jsxRuntimeExports.jsx(
                   MergedDataBadge,
                   {
@@ -91299,11 +91364,11 @@ Please report this to https://github.com/markedjs/marked.`, e2) {
       key: "title",
       ellipsis: true,
       // An ellipsis cell clips overflow, which cut off all but the edge of the
-      // XR badge XrGutter places left of the title. Widen the left padding by
-      // the badge (16px) and its margin (4px) so the badge sits inside the cell,
+      // merged badge XrGutter places left of the title. Widen the left padding by
+      // the badge (14px) and its margin (4px) so the badge sits inside the cell,
       // and pad the header alike so "Title" stays aligned with the titles.
-      onCell: () => ({ style: { paddingLeft: 28 } }),
-      onHeaderCell: () => ({ style: { paddingLeft: 28 } }),
+      onCell: () => ({ style: { paddingLeft: 26 } }),
+      onHeaderCell: () => ({ style: { paddingLeft: 26 } }),
       render: (text2, record) => {
         return /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
           record.id ? /* @__PURE__ */ jsxRuntimeExports.jsxs(XrGutter, { merged: true, children: [
@@ -91586,7 +91651,7 @@ Please report this to https://github.com/markedjs/marked.`, e2) {
             ) }),
             /* @__PURE__ */ jsxRuntimeExports.jsxs(Row, { children: [
               /* @__PURE__ */ jsxRuntimeExports.jsxs(Col, { span: 12, style: { marginBottom: "8px" }, children: [
-                "Include ",
+                "Include merged sources ",
                 /* @__PURE__ */ jsxRuntimeExports.jsx(MergedDataBadge, {}),
                 " ",
                 /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -91896,6 +91961,8 @@ Please report this to https://github.com/markedjs/marked.`, e2) {
   const components = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     __proto__: null,
     BibTex,
+    MergedIcon,
+    ProvisionalPill,
     Search,
     SourceDataset,
     SourceDatasetList,
