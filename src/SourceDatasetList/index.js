@@ -1,13 +1,13 @@
 import React from "react";
 import client, { setAuth } from "../api/client";
-import { Table, Alert, Row, Col, Tooltip, Checkbox } from "antd";
+import { Table, Alert, Row, Col, Tooltip } from "antd";
 import config from "../config";
 import { get, isArray, merge } from "lodash-es";
 import ErrorMsg from "../components/ErrorMsg";
 import DatasetlogoWithFallback from "../components/DatasetlogoWithFallback";
 import MetricsPresentation from "../SourceDataset/MetricsPresentation";
 import PresentationItem from "../components/PresentationItem";
-import MergedDataBadge from "../components/MergedDataBadge";
+import { MergedToggle } from "../components/markers";
 import XrGutter from "../components/XrGutter";
 import { RouterContext, buildRouter, LinkTo } from "../router";
 const baseFilters = (record) => {
@@ -356,14 +356,9 @@ class SourceDatasetListPage extends React.Component {
 
         <Row>
           <Col span={12} style={{ marginBottom: "8px" }}>
-            Include merged sources <MergedDataBadge />{" "}
-            <Checkbox
+            <MergedToggle
               checked={this.state.showMerged}
-              onChange={({ target: { checked } }) =>
-                this.setState({
-                  showMerged: checked,
-                })
-              }
+              onChange={(showMerged) => this.setState({ showMerged })}
             />
           </Col>
           <Col span={12} style={{ textAlign: "right", marginBottom: "8px" }}>

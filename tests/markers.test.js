@@ -1,6 +1,8 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, afterEach, vi } from 'vitest'
+import { act } from 'react'
+import { createRoot } from 'react-dom/client'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { MergedIcon, ProvisionalPill } from 'src/entries/markers'
+import { MergedIcon, MergedToggle, ProvisionalPill } from 'src/entries/markers'
 
 const render = (element) => {
   const node = document.createElement('div')
@@ -39,5 +41,55 @@ describe('ProvisionalPill', () => {
 
   it('takes the colour of the host', () => {
     expect(render(<ProvisionalPill color="#0958d9" />).style.backgroundColor).toBe('rgb(9, 88, 217)')
+  })
+})
+
+describe('MergedToggle', () => {
+  let node
+  let root
+  const mount = (element) => {
+    node = document.createElement('div')
+    document.body.appendChild(node)
+    root = createRoot(node)
+    act(() => { root.render(element) })
+    return node.querySelector('.col-merged-toggle')
+  }
+  afterEach(() => {
+    if (root) act(() => { root.unmount() })
+    if (node) node.remove()
+    root = node = null
+  })
+
+  it('is one switch named by its text, with the icon as decoration', () => {
+    const toggle = render(<MergedToggle checked onChange={() => {}} />)
+    expect(toggle.tagName).toBe('BUTTON')
+    expect(toggle.getAttribute('type')).toBe('button')
+    expect(toggle.getAttribute('role')).toBe('switch')
+    expect(toggle.textContent.trim()).toBe('Include merged sources')
+    expect(toggle.querySelectorAll('svg')).toHaveLength(1)
+    expect(toggle.querySelector('svg').getAttribute('aria-hidden')).toBe('true')
+  })
+
+  it('fills the box when on and only outlines it in grey when off', () => {
+    const on = render(<MergedToggle checked color="#0958d9" onChange={() => {}} />)
+    expect(on.getAttribute('aria-checked')).toBe('true')
+    expect(on.querySelector('rect').getAttribute('fill')).toBe('#0958d9')
+    expect(on.querySelector('path').getAttribute('stroke')).toBe('#fff')
+
+    const off = render(<MergedToggle checked={false} color="#0958d9" onChange={() => {}} />)
+    expect(off.getAttribute('aria-checked')).toBe('false')
+    expect(off.querySelector('rect').getAttribute('fill')).toBe('#fff')
+    expect(off.querySelector('rect').getAttribute('stroke')).toBe(off.querySelector('path').getAttribute('stroke'))
+    expect(off.innerHTML).not.toContain('#0958d9')
+  })
+
+  it('reports the new state when clicked, on the text or the icon', () => {
+    const onChange = vi.fn()
+    const toggle = mount(<MergedToggle checked onChange={onChange} />)
+    act(() => { toggle.click() })
+    expect(onChange).toHaveBeenLastCalledWith(false)
+    act(() => { root.render(<MergedToggle checked={false} onChange={onChange} />) })
+    act(() => { toggle.querySelector('svg').dispatchEvent(new MouseEvent('click', { bubbles: true })) })
+    expect(onChange).toHaveBeenLastCalledWith(true)
   })
 })

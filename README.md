@@ -589,12 +589,13 @@ The helpers: `fetchShape(area, variant)` and `shapeUrl` for area shapes, `hasEez
 
 ### col-browser/markers
 
-The small markers next to names: `MergedIcon` for data merged into a release from an additional source, and `ProvisionalPill` for provisionally accepted names. Both take a `color` to match the links of the host and default to the teal of the COL portal. They don't use antd or the browser, so they also render on the server.
+The small markers next to names: `MergedIcon` for data merged into a release from an additional source, and `ProvisionalPill` for provisionally accepted names. `MergedToggle` is a switch to include merged sources or not, with the icon showing its state. All take a `color` to match the links of the host and default to the teal of the COL portal. They don't use antd or the browser, so they also render on the server.
 
 ```js
-import { MergedIcon, ProvisionalPill } from "col-browser/markers";
+import { MergedIcon, MergedToggle, ProvisionalPill } from "col-browser/markers";
 
 <MergedIcon color="#0958d9" />
+<MergedToggle checked={showMerged} onChange={setShowMerged} color="#0958d9" />
 ```
 
 ### ColBrowser.SourceDatasetList

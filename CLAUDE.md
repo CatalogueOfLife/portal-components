@@ -23,7 +23,7 @@ npm run build:all  # build both ES and UMD bundles (runs on npm publish)
 - **`src/api/`** — axios wrappers around the ChecklistBank API
 - **`src/url/index.js`** — the `withRouting` adapter; the only place react-router-dom (v7) is used.
 - **`src/entries/map.js`** (`col-browser/map`) — the distribution map from `src/Taxon/DistributionsMap/` without the Distributions block, and its helpers (area shapes with the land / EEZ variant, establishment means colours, GeoJSON bounds, GBIF layer). The ChecklistBank UI renders its taxon distribution map with it and uses the helpers for its names index and area maps, so changes there reach both apps. Keep it free of `withTheme` and of anything only the portal needs.
-- **`src/entries/markers.js`** (`col-browser/markers`) — `MergedIcon` and `ProvisionalPill`, the markers next to names. The ChecklistBank UI uses them with its own colour and the portal renders the icon on the server, so keep them free of antd and browser APIs.
+- **`src/entries/markers.js`** (`col-browser/markers`) — `MergedIcon` and `ProvisionalPill`, the markers next to names, and `MergedToggle`, the switch to include merged sources. The ChecklistBank UI uses them with its own colour and the portal renders the icon on the server, so keep them free of antd and browser APIs.
 
 Each component lives in its own directory (`src/Tree/`, `src/Search/`, etc.), a mix of class and function/hook components. As of v2 the components are **fully controlled**: they take their identifier and navigation as props and never read or write the URL themselves (the old shared `history` singleton was removed). Host URL wiring is opt-in via the `withRouting` adapter.
 

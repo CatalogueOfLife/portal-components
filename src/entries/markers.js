@@ -1,1 +1,1 @@
-export { MergedIcon, ProvisionalPill } from "../components/markers";
+export { MergedIcon, MergedToggle, ProvisionalPill } from "../components/markers";

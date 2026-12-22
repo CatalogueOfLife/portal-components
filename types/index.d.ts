@@ -190,6 +190,17 @@ export interface MergedIconProps {
   style?: React.CSSProperties;
 }
 
+export interface MergedToggleProps {
+  checked: boolean;
+  /** Called with the new state. */
+  onChange: (checked: boolean) => void;
+  /** Fill of the box when on. Defaults to the link teal of the COL portal. */
+  color?: string;
+  /** The text of the switch, "Include merged sources" by default. */
+  children?: React.ReactNode;
+  style?: React.CSSProperties;
+}
+
 export interface ProvisionalPillProps {
   /** Fill of the pill. Defaults to the link teal of the COL portal. */
   color?: string;
@@ -198,6 +209,8 @@ export interface ProvisionalPillProps {
 
 /** Marks data merged into a release from an additional source. */
 export const MergedIcon: React.FC<MergedIconProps>;
+/** Switches merged sources on and off with the merged icon. */
+export const MergedToggle: React.FC<MergedToggleProps>;
 /** Marks a provisionally accepted name, in the style of MergedIcon. */
 export const ProvisionalPill: React.FC<ProvisionalPillProps>;
 
