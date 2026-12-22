@@ -68486,7 +68486,7 @@ html body {
   };
   const client = makeClient(true);
   const publicClient = makeClient(false);
-  const version = "2.11.0";
+  const version = "2.12.0";
   const DEFAULT_BASEMAP_STYLE = `https://cdn.jsdelivr.net/npm/col-browser@${version}/basemap/style.json`;
   const config = {
     dataApi: "https://api.checklistbank.org/",
@@ -69032,34 +69032,79 @@ html body {
   const VIEW_BOX = 24;
   const CORNER = 4.5;
   const LINK_TEAL = "#1d7ea9";
-  const MergedIcon = ({
-    color = LINK_TEAL,
-    title = "Merged from an additional source",
-    style: style2
-  }) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+  const OFF_GREY = "#8c8c8c";
+  const MergedGlyph = ({ color, off, style: style2, children, ...props }) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
     "svg",
     {
-      role: "img",
-      "aria-label": title,
       width: SIZE,
       height: SIZE,
       viewBox: `0 0 ${VIEW_BOX} ${VIEW_BOX}`,
       style: { verticalAlign: "-2px", ...style2 },
+      ...props,
       children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("title", { children: title }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("rect", { width: VIEW_BOX, height: VIEW_BOX, rx: CORNER, fill: color }),
+        children,
+        off ? /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "rect",
+          {
+            x: "1",
+            y: "1",
+            width: VIEW_BOX - 2,
+            height: VIEW_BOX - 2,
+            rx: CORNER - 1,
+            fill: "#fff",
+            stroke: OFF_GREY,
+            strokeWidth: "2"
+          }
+        ) : /* @__PURE__ */ jsxRuntimeExports.jsx("rect", { width: VIEW_BOX, height: VIEW_BOX, rx: CORNER, fill: color }),
         /* @__PURE__ */ jsxRuntimeExports.jsx(
           "path",
           {
             d: "M1.75 16H22.25M17.25 11l5 5-5 5M2.5 4C7.5 4 9.5 15.5 14.25 16",
             transform: "translate(12 12) scale(.7) translate(-12 -12.4)",
             fill: "none",
-            stroke: "#fff",
+            stroke: off ? OFF_GREY : "#fff",
             strokeWidth: "3.3",
             strokeLinecap: "round",
             strokeLinejoin: "round"
           }
         )
+      ]
+    }
+  );
+  const MergedIcon = ({
+    color = LINK_TEAL,
+    title = "Merged from an additional source",
+    style: style2
+  }) => /* @__PURE__ */ jsxRuntimeExports.jsx(MergedGlyph, { color, style: style2, role: "img", "aria-label": title, children: /* @__PURE__ */ jsxRuntimeExports.jsx("title", { children: title }) });
+  const MergedToggle = ({
+    checked,
+    onChange,
+    color = LINK_TEAL,
+    children = "Include merged sources",
+    style: style2
+  }) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    "button",
+    {
+      type: "button",
+      role: "switch",
+      "aria-checked": !!checked,
+      className: "col-merged-toggle",
+      title: checked ? "Click to hide merged sources" : "Click to show merged sources",
+      onClick: () => onChange(!checked),
+      style: {
+        margin: 0,
+        padding: 0,
+        border: 0,
+        background: "none",
+        font: "inherit",
+        color: "inherit",
+        cursor: "pointer",
+        ...style2
+      },
+      children: [
+        children,
+        " ",
+        /* @__PURE__ */ jsxRuntimeExports.jsx(MergedGlyph, { color, off: !checked, "aria-hidden": "true" })
       ]
     }
   );
@@ -91650,20 +91695,13 @@ Please report this to https://github.com/markedjs/marked.`, e2) {
               }
             ) }),
             /* @__PURE__ */ jsxRuntimeExports.jsxs(Row, { children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsxs(Col, { span: 12, style: { marginBottom: "8px" }, children: [
-                "Include merged sources ",
-                /* @__PURE__ */ jsxRuntimeExports.jsx(MergedDataBadge, {}),
-                " ",
-                /* @__PURE__ */ jsxRuntimeExports.jsx(
-                  Checkbox,
-                  {
-                    checked: this.state.showMerged,
-                    onChange: ({ target: { checked } }) => this.setState({
-                      showMerged: checked
-                    })
-                  }
-                )
-              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx(Col, { span: 12, style: { marginBottom: "8px" }, children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+                MergedToggle,
+                {
+                  checked: this.state.showMerged,
+                  onChange: (showMerged) => this.setState({ showMerged })
+                }
+              ) }),
               /* @__PURE__ */ jsxRuntimeExports.jsx(Col, { span: 12, style: { textAlign: "right", marginBottom: "8px" }, children: `Source datasets: ${data.reduce((acc, d2) => {
                 var _a2, _b2, _c;
                 if (!this.state.showMerged && ((d2 == null ? void 0 : d2.merged) || !!(d2 == null ? void 0 : d2.id))) {
@@ -91962,6 +92000,7 @@ Please report this to https://github.com/markedjs/marked.`, e2) {
     __proto__: null,
     BibTex,
     MergedIcon,
+    MergedToggle,
     ProvisionalPill,
     Search,
     SourceDataset,
